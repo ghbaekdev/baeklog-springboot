@@ -1,22 +1,30 @@
 package com.beaklog.api.controller;
 
 import com.beaklog.api.request.*;
+import com.beaklog.api.service.*;
+import lombok.*;
 import lombok.extern.slf4j.*;
+import org.springframework.validation.*;
 import org.springframework.web.bind.annotation.*;
-import java.util.Map;
+
+import javax.validation.*;
+import java.util.*;
+
+
 
 
 @Slf4j
 @RestController
+@RequiredArgsConstructor
 public class PostController {
 
-    @PostMapping("/posts")
-    public String post(@RequestBody PostCreate params) {
-        //데이터를 검증하는 이유
+    private final PostService postService;
 
-        // 1. client
-        log.info("params={}", params.toString());
-        return "Hello World";
+    @PostMapping("/posts")
+    public Map<String,String> post(@RequestBody @Valid PostCreate params) {
+        postService.write(params);
+        return Map.of();
+
     }
 
 }
